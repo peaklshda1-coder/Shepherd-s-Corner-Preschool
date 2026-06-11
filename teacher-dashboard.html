@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard - Shepherd's Corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wood-brown:#8B4513;--pasture-green:#6B8E23;--golden-fleece:#DAA520;--sky-blue:#87CEEB;--soft-red:#CD5C5C;--cream:#FDFBF7;--white:#FFFFFF}
+body{font-family:'Open Sans',sans-serif;background:var(--cream)}
+.header{background:var(--wood-brown);color:white;padding:1rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.container{max-width:1200px;margin:2rem auto;padding:0 2rem}
+table{width:100%;background:var(--white);border-collapse:collapse;border-radius:16px;overflow:hidden}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
+th{background:var(--cream);color:var(--wood-brown)}
+.status-btn{padding:6px 12px;margin:0 3px;border:none;border-radius:20px;cursor:pointer;font-weight:bold}
+.btn-present{background:var(--pasture-green);color:white}
+.btn-absent{background:var(--soft-red);color:white}
+.btn-late{background:var(--golden-fleece);color:white}
+.btn-sick{background:var(--sky-blue);color:white}
+.save-btn{background:var(--wood-brown);color:white;padding:12px 24px;border:none;border-radius:30px;margin-top:1rem;cursor:pointer}
+@media (max-width:768px){.container{padding:0 1rem}th,td{padding:8px}.status-btn{padding:4px 8px;font-size:12px}}
+</style>
+</head>
+<body>
+<header class="header">
+    <div><i class="fas fa-chalkboard-user"></i> Teacher Esther - Ready Readers</div>
+    <div>
+        <a href="index.html" style="color:white;text-decoration:none;margin-right:1rem;"><i class="fas fa-home"></i> Home</a>
+        <button onclick="window.location.href='index.html'" style="background:rgba(255,255,255,0.2);border:none;padding:5px 12px;border-radius:20px;color:white;cursor:pointer;">Logout</button>
+    </div>
+</header>
+<div class="container">
+<h2>📋 Daily Attendance</h2>
+<p>Date: <input type="date" id="attendanceDate" value="2025-06-11" style="padding:5px;margin:10px 0"></p>
+<table><thead><tr><th>Student</th><th>Status</th><th>Reason</th></tr></thead><tbody id="attendanceBody"></tbody></table>
+<button class="save-btn" onclick="saveAttendance()">💾 Save Attendance</button>
+</div>
+<script>
+const students = ['Samuel Banda', 'Martha Phiri', 'Emmanuel Zulu', 'Praise Mwila', 'Daniel Banda', 'Ruth Chanda'];
+let statuses = {};
+function loadTable(){const tbody=document.getElementById('attendanceBody');tbody.innerHTML='';students.forEach(s=>{const row=tbody.insertRow();row.insertCell(0).innerHTML=s;row.insertCell(1).innerHTML='<button class=\"status-btn btn-present\" onclick=\"setStatus(\''+s+'\',\'present\')\">P</button> <button class=\"status-btn btn-absent\" onclick=\"setStatus(\''+s+'\',\'absent\')\">A</button> <button class=\"status-btn btn-late\" onclick=\"setStatus(\''+s+'\',\'late\')\">L</button> <button class=\"status-btn btn-sick\" onclick=\"setStatus(\''+s+'\',\'sick\')\">S</button>';row.insertCell(2).innerHTML='<input type=\"text\" id=\"reason_'+s.replace(/ /g,'_')+'\" placeholder=\"Reason (if late/sick)\" style=\"width:100%;padding:5px;border-radius:6px;border:1px solid #ddd;\">';});}
+function setStatus(name,status){statuses[name]=status;alert(name+' marked as '+status.toUpperCase());}
+function saveAttendance(){const date=document.getElementById('attendanceDate').value;let report='📊 Attendance Report - '+date+'\n\n';students.forEach(s=>{const reason=document.getElementById('reason_'+s.replace(/ /g,'_')).value;const status=statuses[s]||'present';report+=s+': '+status.toUpperCase()+(reason?' (Reason: '+reason+')':'')+'\n';});localStorage.setItem('attendance_'+date,report);alert('✅ Attendance Saved!\n\n'+report);}
+loadTable();
+</script>
+</body>
+</html>

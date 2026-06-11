@@ -1,0 +1,68 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Headteacher Dashboard - Shepherd's Corner</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--wood-brown:#8B4513;--pasture-green:#6B8E23;--golden-fleece:#DAA520;--cream:#FDFBF7;--white:#FFFFFF;--soft-red:#CD5C5C}
+body{font-family:'Open Sans',sans-serif;background:var(--cream);display:flex;flex-wrap:wrap}
+.sidebar{width:260px;background:var(--white);min-height:100vh;position:fixed;box-shadow:2px 0 10px rgba(0,0,0,0.05)}
+.sidebar-item{padding:1rem;cursor:pointer;border-left:4px solid transparent;display:flex;align-items:center;gap:0.5rem}
+.sidebar-item:hover,.sidebar-item.active{background:var(--cream);border-left-color:var(--wood-brown);color:var(--wood-brown)}
+.main-content{margin-left:260px;padding:2rem;flex:1}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:2rem;flex-wrap:wrap}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--white);padding:1.5rem;border-radius:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.stat-value{font-size:2rem;font-weight:bold;color:var(--wood-brown)}
+.data-table{background:var(--white);border-radius:16px;overflow-x:auto;padding:1rem;margin-top:1rem}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid #eee}
+th{background:var(--cream);color:var(--wood-brown)}
+.btn{padding:8px 16px;border:none;border-radius:8px;cursor:pointer;margin:5px}
+.btn-primary{background:var(--wood-brown);color:white}
+.btn-secondary{background:var(--pasture-green);color:white}
+.section-content{display:none}
+.section-content.active{display:block}
+@media (max-width:768px){.sidebar{transform:translateX(-100%);position:fixed;z-index:1000}.sidebar.open{transform:translateX(0)}.main-content{margin-left:0;padding:1rem}}
+</style>
+</head>
+<body>
+<div class="sidebar" id="sidebar">
+    <div style="padding:1.5rem;text-align:center;">
+        <h3>🐑 Shepherd's Corner</h3>
+        <p style="font-size:0.7rem;">Headteacher Dashboard</p>
+    </div>
+    <div class="sidebar-item active" onclick="showSection('overview')"><i class="fas fa-chart-line"></i> Overview</div>
+    <div class="sidebar-item" onclick="showSection('students')"><i class="fas fa-child"></i> Student Management</div>
+    <div class="sidebar-item" onclick="showSection('attendance')"><i class="fas fa-calendar-check"></i> Attendance</div>
+    <div class="sidebar-item" onclick="showSection('transfers')"><i class="fas fa-exchange-alt"></i> Transfers</div>
+    <div class="sidebar-item" onclick="showSection('reports')"><i class="fas fa-file-excel"></i> Reports</div>
+    <div class="sidebar-item" onclick="window.location.href='index.html'"><i class="fas fa-home"></i> Back to Website</div>
+</div>
+<div class="main-content">
+    <div class="top-bar">
+        <h1 id="pageTitle">🐑 Overview Dashboard</h1>
+        <button class="btn" style="background:var(--wood-brown);color:white;" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ Menu</button>
+    </div>
+    <div id="overview" class="section-content active">
+        <div class="stats-grid"><div class="stat-card"><div class="stat-value">15</div><div>Total Students</div></div><div class="stat-card"><div class="stat-value">4</div><div>Teachers</div></div><div class="stat-card"><div class="stat-value">12</div><div>Present Today</div></div><div class="stat-card"><div class="stat-value">1</div><div>On Leave</div></div></div>
+        <div class="data-table"><h3>📊 Today's Attendance by Class</h3><table><thead><tr><th>Class</th><th>Total</th><th>Present</th><th>Absent</th></tr></thead><tbody><tr><td>Little Lambs</td><td>4</td><td>3</td><td>1</td></tr><tr><td>Growing Shepherds</td><td>5</td><td>4</td><td>1</td></tr><tr><td>Ready Readers</td><td>6</td><td>5</td><td>1</td></tr></tbody></table></div>
+    </div>
+    <div id="students" class="section-content"><div class="data-table"><h3>👧 All Students</h3><table><thead><tr><th>Name</th><th>Class</th><th>Mother</th><th>Father</th></tr></thead><tbody id="studentsList"></tbody></table><button class="btn btn-primary" onclick="alert('Add student form would open here')">+ Add New Student</button></div></div>
+    <div id="attendance" class="section-content"><div class="data-table"><h3>📅 View Attendance by Date</h3><input type="date" id="viewDate" value="2025-06-11" style="padding:8px;margin:10px 0"><button class="btn btn-primary" onclick="loadAttendance()">Load Records</button><table><thead><tr><th>Student</th><th>Status</th><th>Marked By</th></tr></thead><tbody id="attendanceView"></tbody></table></div></div>
+    <div id="transfers" class="section-content"><div class="data-table"><h3>🔄 Transfer Student</h3><select id="transferStudent" style="padding:8px;width:100%;margin:10px 0"><option>Samuel Banda - Ready Readers</option><option>Martha Phiri - Ready Readers</option></select><select id="transferClass" style="padding:8px;width:100%;margin:10px 0"><option>Little Lambs</option><option>Growing Shepherds</option><option>Ready Readers</option></select><button class="btn btn-primary" onclick="alert('Student transferred successfully!')">Confirm Transfer</button></div></div>
+    <div id="reports" class="section-content"><div class="stats-grid"><div class="stat-card"><button class="btn btn-primary" onclick="alert('📧 Daily report sent to headteacher@shepherdscorner.edu.zm')"><i class="fas fa-file-excel"></i> Generate Daily Report</button></div><div class="stat-card"><button class="btn btn-secondary" onclick="alert('📈 Term summary report generated')"><i class="fas fa-chart-bar"></i> Term Summary</button></div></div></div>
+</div>
+<script>
+const allStudents = [{name:'Chanda Mulenga',class:'Little Lambs',mother:'Mrs. Mulenga',father:'Mr. Mulenga'},{name:'Mwana Banda',class:'Little Lambs',mother:'Mrs. Banda',father:'Mr. Banda'},{name:'Samuel Banda',class:'Ready Readers',mother:'Mrs. Banda',father:'Mr. Banda'},{name:'Martha Phiri',class:'Ready Readers',mother:'Mrs. Phiri',father:'Mr. Phiri'}];
+function loadStudentsTable(){const tbody=document.getElementById('studentsList');tbody.innerHTML='';allStudents.forEach(s=>{tbody.innerHTML+=`<tr><td>${s.name}</td><td>${s.class}</td><td>${s.mother}</td><td>${s.father}</td></tr>`;});}
+function loadAttendance(){const tbody=document.getElementById('attendanceView');tbody.innerHTML='';allStudents.forEach(s=>{const status=Math.random()>0.8?'Absent':'Present';tbody.innerHTML+=`<tr><td>${s.name}</td><td><span style="color:${status==='Present'?'var(--pasture-green)':'var(--soft-red)'}">${status}</span></td><td>Teacher Esther</td></tr>`;});}
+function showSection(section){document.querySelectorAll('.section-content').forEach(el=>el.classList.remove('active'));document.getElementById(section).classList.add('active');document.querySelectorAll('.sidebar-item').forEach(el=>el.classList.remove('active'));event.target.closest('.sidebar-item').classList.add('active');const titles={overview:'🐑 Overview Dashboard',students:'👧 Student Management',attendance:'📋 Attendance Oversight',transfers:'🔄 Student Transfers',reports:'📊 Reports'};document.getElementById('pageTitle').innerHTML=titles[section];}
+loadStudentsTable();loadAttendance();
+</script>
+</body>
+</html>
